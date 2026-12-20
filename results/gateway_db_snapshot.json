@@ -1,0 +1,113 @@
+{
+  "note": "Final local gateway DB after the demo run + the Playwright UI session (results/screenshots).",
+  "invoices": [
+    {
+      "id": "b5090e9dcefa",
+      "memo": "GF1:b5090e9dcefa",
+      "amount_stroops": 100000,
+      "kind": "call",
+      "status": "pending",
+      "tx_hash": null,
+      "paid_at": null
+    },
+    {
+      "id": "2e74cb75e474",
+      "memo": "GF1:2e74cb75e474",
+      "amount_stroops": 100000,
+      "kind": "call",
+      "status": "paid",
+      "tx_hash": "b32204893e35e9484dec8b6ace3a31195ec2107bbf3b2554cb57916346067dfb",
+      "paid_at": 1797766372.1162689
+    },
+    {
+      "id": "25dab8d47fa1",
+      "memo": "GF1:25dab8d47fa1",
+      "amount_stroops": 100000,
+      "kind": "call",
+      "status": "paid",
+      "tx_hash": "28670934d30be0e5171a774a6be254f03910ac188cad44ed4c63127a0de973d1",
+      "paid_at": 1797766376.8969526
+    },
+    {
+      "id": "718e473bcde6",
+      "memo": "GF1:718e473bcde6",
+      "amount_stroops": 100000,
+      "kind": "call",
+      "status": "paid",
+      "tx_hash": "ee3a936cc248c3f1589c1208634e34e1801b083fb6354b637c1e04181817ade9",
+      "paid_at": 1797766382.1243863
+    },
+    {
+      "id": "f3c827ccce59",
+      "memo": "GF1:f3c827ccce59",
+      "amount_stroops": 10000000,
+      "kind": "express",
+      "status": "pending",
+      "tx_hash": null,
+      "paid_at": null
+    },
+    {
+      "id": "13de26726d2f",
+      "memo": "GF1:13de26726d2f",
+      "amount_stroops": 100000,
+      "kind": "call",
+      "status": "pending",
+      "tx_hash": null,
+      "paid_at": null
+    },
+    {
+      "id": "20acfbdcce61",
+      "memo": "GF1:20acfbdcce61",
+      "amount_stroops": 100000,
+      "kind": "call",
+      "status": "paid",
+      "tx_hash": "0c911bd2d3e0fb31fa297dc728038f845528e40cfb60e814be413a8dbff61325",
+      "paid_at": 1797766412.1371028
+    },
+    {
+      "id": "c0c10903d13e",
+      "memo": "GF1:c0c10903d13e",
+      "amount_stroops": 10000000,
+      "kind": "express",
+      "status": "pending",
+      "tx_hash": null,
+      "paid_at": null
+    }
+  ],
+  "topups": [
+    {
+      "tx_hash": "81b8d871eb36785265e1b25cd742f56220dabff260d8e23ea12604ceeabcf875",
+      "account": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+      "amount_stroops": 5000000,
+      "at": 1797766386.9017997
+    },
+    {
+      "tx_hash": "e0e8afd92c0a5d13f4a4c6970205abb0d01426ef166e747af5c5cc00109b2348",
+      "account": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+      "amount_stroops": 5000000,
+      "at": 1797766416.9107447
+    }
+  ],
+  "refunds": [
+    {
+      "id": 1,
+      "account": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+      "amount_stroops": 4800000,
+      "balance_id": "00000000ea5455d1230288f6645554368859e68660f2ef05a3ca20dc288e6b677fb167f6",
+      "create_tx_hash": "ad3e417629d73fb0fd9781a01c940d955f394035cb1659a756ca57127886cd1f",
+      "claim_tx_hash": "dc0b2af88a577623999261039848fcdd8b374f5a2087d97b8eb7845269ee2dea",
+      "status": "claimed",
+      "created_at": 1797766391.8266475
+    },
+    {
+      "id": 2,
+      "account": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+      "amount_stroops": 4900000,
+      "balance_id": "00000000611db13597685db60052dfda1280681caecd4d97a97f1d89afa271d0d8cb1664",
+      "create_tx_hash": "cdb99157154ffbcb234d8fd244cddf2bc63b75182afb13198bc3e68ba58b2687",
+      "claim_tx_hash": "5b318e2d01af6a5ef4aebe24560fe6ab546cf2d18c95a9c85ea558d26cb00c50",
+      "status": "claimed",
+      "created_at": 1797766427.067919
+    }
+  ]
+}

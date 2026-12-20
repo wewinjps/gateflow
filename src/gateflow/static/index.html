@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GateFlow — HTTP 402 payments for AI agents on Stellar</title>
+<style>
+  :root{
+    --bg:#070b14; --panel:#0e1626; --panel2:#131e33; --line:#22304a;
+    --ink:#e8eefc; --muted:#8ea0c0; --teal:#3ee0c0; --gold:#ffcf5c; --red:#ff7b7b; --violet:#9c8cff;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(62,224,192,.13), transparent 60%),
+      radial-gradient(900px 500px at -10% 0%, rgba(156,140,255,.12), transparent 55%),
+      var(--bg);
+    color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;}
+  a{color:var(--teal);text-decoration:none} a:hover{text-decoration:underline}
+  header{max-width:1240px;margin:0 auto;padding:28px 24px 8px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--violet));display:grid;place-items:center;font-weight:800;color:#06101c;font-size:20px;letter-spacing:-.5px}
+  h1{margin:0;font-size:24px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-family:var(--mono);font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted)}
+  .badge b{color:var(--teal)}
+  main{max-width:1240px;margin:0 auto;padding:8px 24px 60px;display:grid;grid-template-columns: 1.35fr 1fr;gap:18px}
+  @media (max-width:980px){ main{grid-template-columns:1fr} }
+  .card{background:linear-gradient(180deg,var(--panel),rgba(14,22,38,.85));border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+  .card h2{margin:0 0 4px;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted);font-weight:600;font-size:12px}
+  .card p.note{margin:0 0 12px;color:var(--muted);font-size:13px}
+  .steps{display:flex;flex-direction:column;gap:10px}
+  button.act{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);transition:.15s;width:100%}
+  button.act:hover{border-color:var(--teal);transform:translateY(-1px)}
+  button.act:disabled{opacity:.45;cursor:wait;transform:none}
+  .num{font-family:var(--mono);font-size:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(62,224,192,.12);color:var(--teal);border:1px solid rgba(62,224,192,.35);flex:none}
+  .act .t{font-weight:600} .act .d{color:var(--muted);font-size:12px}
+  .act .txt{display:flex;flex-direction:column;line-height:1.3}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+  .kv dt{color:var(--muted)} .kv dd{margin:0;font-family:var(--mono);font-size:12px;word-break:break-all}
+  .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat .v{font-family:var(--mono);font-size:18px;color:var(--teal)}
+  .stat .l{font-size:11.5px;color:var(--muted)}
+  #journal{display:flex;flex-direction:column;gap:12px;max-height:720px;overflow:auto;padding-right:4px}
+  .j{border:1px solid var(--line);border-radius:12px;background:rgba(8,13,24,.55);padding:12px 13px}
+  .j .head{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13.5px;flex-wrap:wrap}
+  .pill{font-family:var(--mono);font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid}
+  .p402{color:var(--gold);border-color:rgba(255,207,92,.5);background:rgba(255,207,92,.08)}
+  .p200{color:var(--teal);border-color:rgba(62,224,192,.5);background:rgba(62,224,192,.08)}
+  .pblocked{color:var(--violet);border-color:rgba(156,140,255,.55);background:rgba(156,140,255,.1)}
+  .perr{color:var(--red);border-color:rgba(255,123,123,.5);background:rgba(255,123,123,.08)}
+  pre{margin:8px 0 0;padding:10px 12px;background:#060a12;border:1px solid #17233a;border-radius:10px;font-family:var(--mono);font-size:11.6px;line-height:1.45;overflow:auto;max-height:240px;white-space:pre-wrap;word-break:break-word;color:#b9c8e4}
+  .txrow{display:flex;gap:8px;align-items:baseline;font-family:var(--mono);font-size:11.5px;padding:5px 0;border-bottom:1px dashed #1a2740}
+  .txrow .lbl{color:var(--muted);min-width:118px}
+  .empty{color:var(--muted);font-size:13px}
+  .how{counter-reset:how;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  @media (max-width:980px){.how{grid-template-columns:1fr 1fr}}
+  .how .h{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px}
+  .how .h b{display:block;color:var(--teal);font-family:var(--mono);font-size:11px;margin-bottom:4px}
+  footer{max-width:1240px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:12px}
+  .mono{font-family:var(--mono)}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">GF</div>
+    <div>
+      <h1>GateFlow</h1>
+      <div class="sub">HTTP 402 metered API payments for AI agents · Stellar testnet · a 402 → pay → retry → 200 handshake with a policy-guarded wallet and claimable-balance refunds</div>
+    </div>
+  </div>
+  <div class="badges">
+    <span class="badge">network <b>testnet</b></span>
+    <span class="badge">price <b id="b-price">0.01 XLM</b> / call</span>
+    <span class="badge">seller <b id="b-seller" class="mono">…</b></span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Live demo — run the handshake</h2>
+    <p class="note">Every step below hits this gateway over HTTP and talks to the real Stellar testnet (Horizon + friendbot). Test keys live only in <span class="mono">.gateflow/</span>.</p>
+    <div class="steps" id="steps">
+      <button class="act" id="s1"><span class="num">1</span><span class="txt"><span class="t">Request the paid resource without proof</span><span class="d">GET /api/premium → 402 Payment Required with an invoice challenge</span></span></button>
+      <button class="act" id="s2"><span class="num">2</span><span class="txt"><span class="t">AgentWallet pays the invoice &amp; retries with the tx hash</span><span class="d">memo-bound Stellar payment → X-GateFlow-Payment → 200 + receipt</span></span></button>
+      <button class="act" id="s3"><span class="num">3</span><span class="txt"><span class="t">Policy guard blocks an oversized invoice</span><span class="d">1 XLM express invoice vs. 0.05 XLM per-call cap → wallet refuses, nothing is signed</span></span></button>
+      <button class="act" id="s4"><span class="num">4</span><span class="txt"><span class="t">Top up prepaid credit (memo GF-TOP)</span><span class="d">one Stellar payment → the gateway credits the payer's account</span></span></button>
+      <button class="act" id="s5"><span class="num">5</span><span class="txt"><span class="t">Pay from credit — no per-call transaction</span><span class="d">X-GateFlow-Account header → 200, balance decreases off-chain</span></span></button>
+      <button class="act" id="s6"><span class="num">6</span><span class="txt"><span class="t">Refund unused credit as a claimable balance</span><span class="d">seller locks the remainder for the buyer → buyer claims it on Stellar</span></span></button>
+    </div>
+    <div class="how">
+      <div class="h"><b>402</b>gateway issues invoice: id, memo <span class="mono">GF1:…</span>, amount, pay_to, expiry</div>
+      <div class="h"><b>pay</b>buyer sends XLM with the memo; tx hash is the receipt</div>
+      <div class="h"><b>verify</b>gateway re-reads Horizon: memo, destination, amount, time, replay</div>
+      <div class="h"><b>200</b>resource + receipt, or prepaid credit with refundable remainder</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Gateway state</h2>
+    <div class="stat-grid">
+      <div class="stat"><div class="v" id="st-credit">—</div><div class="l">buyer credit (XLM)</div></div>
+      <div class="stat"><div class="v" id="st-spent">—</div><div class="l">wallet spent today (XLM)</div></div>
+      <div class="stat"><div class="v" id="st-paid">—</div><div class="l">paid calls</div></div>
+      <div class="stat"><div class="v" id="st-vol">—</div><div class="l">paid volume (XLM)</div></div>
+      <div class="stat"><div class="v" id="st-topup">—</div><div class="l">top-ups (XLM)</div></div>
+      <div class="stat"><div class="v" id="st-refund">—</div><div class="l">refunds (XLM)</div></div>
+    </div>
+    <dl class="kv" id="kv"></dl>
+  </section>
+
+  <section class="card" style="grid-column:1 / -1">
+    <h2>Journal &amp; on-chain evidence</h2>
+    <div id="evidence" class="empty">No transactions yet — run step 2.</div>
+    <div style="height:14px"></div>
+    <div id="journal" class="empty">Run a step above to see the raw 402 challenge, the payment and the receipt.</div>
+  </section>
+</main>
+
+<footer>
+  GateFlow · hackathon build for Stellar Hacks: Full Orbit (Dec 2026) · testnet only — never put mainnet keys in <span class="mono">.gateflow/</span> · explorer links: <span class="mono">stellar.expert/explorer/testnet</span>
+</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const EXPLORER = "https://stellar.expert/explorer/testnet/tx/";
+let evidence = new Map();
+
+function xlm(stroops){ const n = Number(stroops)/1e7; return (Math.round(n*1e7)/1e7).toString(); }
+function short(s, n=10){ if(!s) return "—"; return s.length > n*2 ? s.slice(0,n)+"…"+s.slice(-4) : s; }
+
+async function call(method, path, body){
+  const opt = {method, headers:{"Accept":"application/json"}};
+  if (body !== undefined){ opt.headers["Content-Type"]="application/json"; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(()=>({raw:"(non-JSON response)"}));
+  return {status:r.status, body:j};
+}
+
+function addEvidence(label, tx){
+  if(!tx) return;
+  evidence.set(tx, label);
+  renderEvidence();
+}
+function renderEvidence(){
+  const el = $("#evidence");
+  if(!evidence.size){ el.className="empty"; el.textContent="No transactions yet — run step 2."; return; }
+  el.className="";
+  el.innerHTML = [...evidence.entries()].map(([tx,label]) =>
+    `<div class="txrow"><span class="lbl">${label}</span><a href="${EXPLORER}${tx}" target="_blank" rel="noopener">${tx.slice(0,18)}…${tx.slice(-8)}</a></div>`
+  ).join("");
+}
+
+let jCount = 0;
+function log(statusClass, statusText, title, payload){
+  const j = $("#journal");
+  if(jCount === 0){ j.className=""; j.innerHTML=""; }
+  jCount++;
+  const item = document.createElement("div");
+  item.className = "j";
+  const pre = document.createElement("pre");
+  pre.textContent = typeof payload === "string" ? payload : JSON.stringify(payload, null, 2);
+  item.innerHTML = `<div class="head"><span class="pill ${statusClass}">${statusText}</span><b>${title}</b></div>`;
+  item.appendChild(pre);
+  j.prepend(item);
+}
+
+async function refreshState(){
+  const r = await call("GET", "/api/demo/state");
+  const s = r.body;
+  if(!s || !s.stats) return;
+  $("#b-seller").textContent = short(s.seller, 6);
+  $("#b-price").textContent = xlm(s.price_call_stroops) + " XLM";
+  const st = s.stats;
+  $("#st-credit").textContent = xlm(s.credit_stroops ?? 0);
+  $("#st-spent").textContent = xlm(s.spent_today_stroops ?? 0);
+  $("#st-paid").textContent = st.paid_calls ?? 0;
+  $("#st-vol").textContent = xlm(st.paid_volume_stroops ?? 0);
+  $("#st-topup").textContent = xlm((st.topups||{}).volume_stroops ?? 0);
+  $("#st-refund").textContent = xlm((st.refunds||{}).volume_stroops ?? 0);
+  const inv = st.invoices_by_status || {};
+  const rows = [
+    ["seller", s.seller], ["buyer", s.buyer || "—"], ["allow list", (s.policy?.allowlist||[]).join(", ")],
+    ["per-call cap", xlm(s.policy?.per_call_cap_stroops||0) + " XLM"],
+    ["daily cap", xlm(s.policy?.daily_cap_stroops||0) + " XLM"],
+    ["invoices", Object.entries(inv).map(([k,v])=>`${k}:${v.count}`).join(" · ") || "—"],
+    ["credit outstanding", xlm(st.credit_outstanding_stroops||0) + " XLM"]
+  ];
+  $("#kv").innerHTML = rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+}
+
+function busy(id, on){ const b = document.getElementById(id); if(b) b.disabled = on; }
+
+$("#s1").onclick = async () => {
+  busy("s1", true);
+  try{
+    const r = await call("GET", "/api/premium");
+    log(r.status===402 ? "p402":"perr", r.status+" Payment Required", "GET /api/premium — no proof", r.body);
+  } finally { busy("s1", false); }
+};
+
+$("#s2").onclick = async () => {
+  busy("s2", true);
+  try{
+    const r = await call("POST", "/api/demo/buy", {kind:"call"});
+    const b = r.body;
+    if(b.payment) addEvidence("purchase tx", b.payment.tx_hash);
+    log(b.response && b.response.status===200 ? "p200":"perr",
+        (b.response?b.response.status:r.status)+" OK" + " ← 402 → pay → retry",
+        "AgentWallet: invoice "+(b.challenge?.invoice?.id||"?")+" → pay → retry", b);
+    await refreshState();
+  } finally { busy("s2", false); }
+};
+
+$("#s3").onclick = async () => {
+  busy("s3", true);
+  try{
+    const r = await call("POST", "/api/demo/buy-guarded", {});
+    const b = r.body;
+    log(b.blocked ? "pblocked":"perr", b.blocked ? "BLOCKED · "+b.blocked.code : "not blocked",
+        "1 XLM express invoice vs. the wallet's per-call cap", b);
+  } finally { busy("s3", false); }
+};
+
+$("#s4").onclick = async () => {
+  busy("s4", true);
+  try{
+    const r = await call("POST", "/api/demo/topup", {amount_xlm:"0.5"});
+    const b = r.body;
+    if(b.payment) addEvidence("top-up tx", b.payment.tx_hash);
+    log(b.payment ? "p200":"perr", "200 · credit " + xlm(b.credit_stroops||0) + " XLM",
+        "Top-up 0.5 XLM with memo GF-TOP → /api/admin/sync", b);
+    await refreshState();
+  } finally { busy("s4", false); }
+};
+
+$("#s5").onclick = async () => {
+  busy("s5", true);
+  try{
+    const r = await call("POST", "/api/demo/credit", {});
+    const inner = r.body || {};
+    log(inner.status===200 ? "p200":"perr", (inner.status||r.status)+" OK · credit call",
+        "GET /api/premium with X-GateFlow-Account (no new tx)", inner);
+    await refreshState();
+  } finally { busy("s5", false); }
+};
+
+$("#s6").onclick = async () => {
+  busy("s6", true);
+  try{
+    const r = await call("POST", "/api/demo/refund", {});
+    const b = r.body || {};
+    const cr = (b.create?.body?.refund)||{}, cl = (b.claim?.body?.refund)||{};
+    if(cr.create_tx_hash) addEvidence("refund CB create", cr.create_tx_hash);
+    if(cl.claim_tx_hash) addEvidence("refund claim tx", cl.claim_tx_hash);
+    const ok = b.create?.status===200 && b.claim?.status===200;
+    log(ok ? "p200":"perr", ok ? "200 · refunded " + xlm(cr.amount_stroops||0) + " XLM" : "error",
+        "Unused credit → claimable balance → buyer claims", b);
+    await refreshState();
+  } finally { busy("s6", false); }
+};
+
+refreshState();
+</script>
+</body>
+</html>

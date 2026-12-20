@@ -1,0 +1,511 @@
+{
+  "run_at": "2026-12-20T11:32:47Z",
+  "network": "testnet",
+  "horizon": "https://horizon-testnet.stellar.org",
+  "price_call_xlm": "0.01",
+  "price_express_xlm": "1.0",
+  "policy": {
+    "per_call_cap_stroops": 500000,
+    "daily_cap_stroops": 20000000,
+    "allowlist": [
+      "GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU"
+    ],
+    "per_call_cap_xlm": "0.05",
+    "daily_cap_xlm": "2"
+  },
+  "accounts": {
+    "seller": "GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU",
+    "seller_explorer": "https://stellar.expert/explorer/testnet/account/GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU",
+    "buyer": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+    "buyer_explorer": "https://stellar.expert/explorer/testnet/account/GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E"
+  },
+  "steps": [
+    "1. GET /api/premium with no proof -> 402 challenge",
+    "2.1 paid call: invoice 2e74cb75e474 -> tx b32204893e35e948… -> HTTP 200",
+    "2.2 paid call: invoice 25dab8d47fa1 -> tx 28670934d30be0e5… -> HTTP 200",
+    "2.3 paid call: invoice 718e473bcde6 -> tx ee3a936cc248c3f1… -> HTTP 200",
+    "3. 1 XLM express invoice -> wallet refused: per_call_cap_exceeded",
+    "4. top-up 0.5 XLM -> credit 0.5 XLM",
+    "5. two credit calls (no per-call tx) -> HTTP 200,200",
+    "6. unused credit refunded via Stellar claimable balance and claimed",
+    "7. stats snapshot written"
+  ],
+  "unpaid_request": {
+    "status": 402,
+    "body": {
+      "error": "payment_required",
+      "message": "Pay this Stellar invoice, then retry the same request with header X-GateFlow-Payment: <tx_hash>.",
+      "invoice": {
+        "id": "b5090e9dcefa",
+        "memo": "GF1:b5090e9dcefa",
+        "amount_stroops": "100000",
+        "amount_xlm": "0.0100000",
+        "asset": "XLM",
+        "pay_to": "GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU",
+        "network": "testnet",
+        "horizon": "https://horizon-testnet.stellar.org",
+        "expires_at": "2026-12-20T11:37:47Z",
+        "expires_at_epoch": 1797766667.2286503,
+        "expires_in_s": 299
+      },
+      "options": {
+        "per_request": {
+          "how": "Send a Stellar payment of 0.0100000 XLM to pay_to with text memo 'GF1:b5090e9dcefa', then retry with X-GateFlow-Payment: <tx_hash>."
+        },
+        "prepaid_credit": {
+          "how": "Send any amount to pay_to with text memo 'GF-TOP', then call any endpoint with X-GateFlow-Account: <your account id>."
+        }
+      },
+      "docs": "docs/protocol.md in this repository"
+    }
+  },
+  "purchases": [
+    {
+      "kind": "call",
+      "url": "/api/premium",
+      "request": {
+        "status": 402
+      },
+      "challenge": {
+        "error": "payment_required",
+        "message": "Pay this Stellar invoice, then retry the same request with header X-GateFlow-Payment: <tx_hash>.",
+        "invoice": {
+          "id": "2e74cb75e474",
+          "memo": "GF1:2e74cb75e474",
+          "amount_stroops": "100000",
+          "amount_xlm": "0.0100000",
+          "asset": "XLM",
+          "pay_to": "GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU",
+          "network": "testnet",
+          "horizon": "https://horizon-testnet.stellar.org",
+          "expires_at": "2026-12-20T11:37:47Z",
+          "expires_at_epoch": 1797766667.2519994,
+          "expires_in_s": 299
+        },
+        "options": {
+          "per_request": {
+            "how": "Send a Stellar payment of 0.0100000 XLM to pay_to with text memo 'GF1:2e74cb75e474', then retry with X-GateFlow-Payment: <tx_hash>."
+          },
+          "prepaid_credit": {
+            "how": "Send any amount to pay_to with text memo 'GF-TOP', then call any endpoint with X-GateFlow-Account: <your account id>."
+          }
+        },
+        "docs": "docs/protocol.md in this repository"
+      },
+      "payment": {
+        "tx_hash": "b32204893e35e9484dec8b6ace3a31195ec2107bbf3b2554cb57916346067dfb",
+        "ledger": 6348543,
+        "invoice_id": "2e74cb75e474",
+        "amount_stroops": 100000,
+        "memo": "GF1:2e74cb75e474"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "data": {
+            "resource": "Stellar testnet ledger digest",
+            "notice": "Live testnet ledger header read from Horizon when this response was served.",
+            "served_at": "2026-12-20T11:32:52Z",
+            "ledger": {
+              "sequence": 6348543,
+              "closed_at": "2026-12-20T11:32:51Z",
+              "protocol_version": 30,
+              "base_fee_in_stroops": 100,
+              "base_reserve_in_stroops": 5000000,
+              "max_tx_set_size": 200,
+              "total_coins": "100000000000.0000000",
+              "hash": "53f44b6396942e7bdef52a993bf8156e28a287ffe3d116c336df5517cf3462e7"
+            }
+          },
+          "receipt": {
+            "method": "per_request",
+            "invoice_id": "2e74cb75e474",
+            "tx_hash": "b32204893e35e9484dec8b6ace3a31195ec2107bbf3b2554cb57916346067dfb",
+            "amount_stroops": "100000",
+            "paid_stroops": "100000",
+            "overpaid_stroops": "0",
+            "settled_at": "2026-12-20T11:32:52Z",
+            "explorer": "https://stellar.expert/explorer/testnet/tx/b32204893e35e9484dec8b6ace3a31195ec2107bbf3b2554cb57916346067dfb"
+          }
+        },
+        "headers": {
+          "X-GateFlow-Receipt": "2e74cb75e474",
+          "X-GateFlow-Tx": "b32204893e35e9484dec8b6ace3a31195ec2107bbf3b2554cb57916346067dfb"
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "url": "/api/premium",
+      "request": {
+        "status": 402
+      },
+      "challenge": {
+        "error": "payment_required",
+        "message": "Pay this Stellar invoice, then retry the same request with header X-GateFlow-Payment: <tx_hash>.",
+        "invoice": {
+          "id": "25dab8d47fa1",
+          "memo": "GF1:25dab8d47fa1",
+          "amount_stroops": "100000",
+          "amount_xlm": "0.0100000",
+          "asset": "XLM",
+          "pay_to": "GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU",
+          "network": "testnet",
+          "horizon": "https://horizon-testnet.stellar.org",
+          "expires_at": "2026-12-20T11:37:52Z",
+          "expires_at_epoch": 1797766672.5310366,
+          "expires_in_s": 299
+        },
+        "options": {
+          "per_request": {
+            "how": "Send a Stellar payment of 0.0100000 XLM to pay_to with text memo 'GF1:25dab8d47fa1', then retry with X-GateFlow-Payment: <tx_hash>."
+          },
+          "prepaid_credit": {
+            "how": "Send any amount to pay_to with text memo 'GF-TOP', then call any endpoint with X-GateFlow-Account: <your account id>."
+          }
+        },
+        "docs": "docs/protocol.md in this repository"
+      },
+      "payment": {
+        "tx_hash": "28670934d30be0e5171a774a6be254f03910ac188cad44ed4c63127a0de973d1",
+        "ledger": 6348544,
+        "invoice_id": "25dab8d47fa1",
+        "amount_stroops": 100000,
+        "memo": "GF1:25dab8d47fa1"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "data": {
+            "resource": "Stellar testnet ledger digest",
+            "notice": "Live testnet ledger header read from Horizon when this response was served.",
+            "served_at": "2026-12-20T11:32:56Z",
+            "ledger": {
+              "sequence": 6348544,
+              "closed_at": "2026-12-20T11:32:56Z",
+              "protocol_version": 30,
+              "base_fee_in_stroops": 100,
+              "base_reserve_in_stroops": 5000000,
+              "max_tx_set_size": 200,
+              "total_coins": "100000000000.0000000",
+              "hash": "f35b9421d546f3f72f307b45acee01bc706331447a7934e5c8e44e6dfa7f86e4"
+            }
+          },
+          "receipt": {
+            "method": "per_request",
+            "invoice_id": "25dab8d47fa1",
+            "tx_hash": "28670934d30be0e5171a774a6be254f03910ac188cad44ed4c63127a0de973d1",
+            "amount_stroops": "100000",
+            "paid_stroops": "100000",
+            "overpaid_stroops": "0",
+            "settled_at": "2026-12-20T11:32:56Z",
+            "explorer": "https://stellar.expert/explorer/testnet/tx/28670934d30be0e5171a774a6be254f03910ac188cad44ed4c63127a0de973d1"
+          }
+        },
+        "headers": {
+          "X-GateFlow-Receipt": "25dab8d47fa1",
+          "X-GateFlow-Tx": "28670934d30be0e5171a774a6be254f03910ac188cad44ed4c63127a0de973d1"
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "url": "/api/premium",
+      "request": {
+        "status": 402
+      },
+      "challenge": {
+        "error": "payment_required",
+        "message": "Pay this Stellar invoice, then retry the same request with header X-GateFlow-Payment: <tx_hash>.",
+        "invoice": {
+          "id": "718e473bcde6",
+          "memo": "GF1:718e473bcde6",
+          "amount_stroops": "100000",
+          "amount_xlm": "0.0100000",
+          "asset": "XLM",
+          "pay_to": "GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU",
+          "network": "testnet",
+          "horizon": "https://horizon-testnet.stellar.org",
+          "expires_at": "2026-12-20T11:37:57Z",
+          "expires_at_epoch": 1797766677.2846932,
+          "expires_in_s": 299
+        },
+        "options": {
+          "per_request": {
+            "how": "Send a Stellar payment of 0.0100000 XLM to pay_to with text memo 'GF1:718e473bcde6', then retry with X-GateFlow-Payment: <tx_hash>."
+          },
+          "prepaid_credit": {
+            "how": "Send any amount to pay_to with text memo 'GF-TOP', then call any endpoint with X-GateFlow-Account: <your account id>."
+          }
+        },
+        "docs": "docs/protocol.md in this repository"
+      },
+      "payment": {
+        "tx_hash": "ee3a936cc248c3f1589c1208634e34e1801b083fb6354b637c1e04181817ade9",
+        "ledger": 6348545,
+        "invoice_id": "718e473bcde6",
+        "amount_stroops": 100000,
+        "memo": "GF1:718e473bcde6"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "data": {
+            "resource": "Stellar testnet ledger digest",
+            "notice": "Live testnet ledger header read from Horizon when this response was served.",
+            "served_at": "2026-12-20T11:33:02Z",
+            "ledger": {
+              "sequence": 6348545,
+              "closed_at": "2026-12-20T11:33:01Z",
+              "protocol_version": 30,
+              "base_fee_in_stroops": 100,
+              "base_reserve_in_stroops": 5000000,
+              "max_tx_set_size": 200,
+              "total_coins": "100000000000.0000000",
+              "hash": "a9a76699c76d1c5c93ae83ffa22516e46832b3f74c6bb06bf888eadd5a1b90b6"
+            }
+          },
+          "receipt": {
+            "method": "per_request",
+            "invoice_id": "718e473bcde6",
+            "tx_hash": "ee3a936cc248c3f1589c1208634e34e1801b083fb6354b637c1e04181817ade9",
+            "amount_stroops": "100000",
+            "paid_stroops": "100000",
+            "overpaid_stroops": "0",
+            "settled_at": "2026-12-20T11:33:02Z",
+            "explorer": "https://stellar.expert/explorer/testnet/tx/ee3a936cc248c3f1589c1208634e34e1801b083fb6354b637c1e04181817ade9"
+          }
+        },
+        "headers": {
+          "X-GateFlow-Receipt": "718e473bcde6",
+          "X-GateFlow-Tx": "ee3a936cc248c3f1589c1208634e34e1801b083fb6354b637c1e04181817ade9"
+        }
+      }
+    }
+  ],
+  "guard": {
+    "kind": "express",
+    "url": "/api/premium-express",
+    "request": {
+      "status": 402
+    },
+    "challenge": {
+      "error": "payment_required",
+      "message": "Pay this Stellar invoice, then retry the same request with header X-GateFlow-Payment: <tx_hash>.",
+      "invoice": {
+        "id": "f3c827ccce59",
+        "memo": "GF1:f3c827ccce59",
+        "amount_stroops": "10000000",
+        "amount_xlm": "1.0000000",
+        "asset": "XLM",
+        "pay_to": "GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU",
+        "network": "testnet",
+        "horizon": "https://horizon-testnet.stellar.org",
+        "expires_at": "2026-12-20T11:38:02Z",
+        "expires_at_epoch": 1797766682.5084312,
+        "expires_in_s": 299
+      },
+      "options": {
+        "per_request": {
+          "how": "Send a Stellar payment of 1.0000000 XLM to pay_to with text memo 'GF1:f3c827ccce59', then retry with X-GateFlow-Payment: <tx_hash>."
+        },
+        "prepaid_credit": {
+          "how": "Send any amount to pay_to with text memo 'GF-TOP', then call any endpoint with X-GateFlow-Account: <your account id>."
+        }
+      },
+      "docs": "docs/protocol.md in this repository"
+    },
+    "blocked": {
+      "code": "per_call_cap_exceeded",
+      "message": "invoice asks 10000000 stroops, per-call cap is 500000"
+    },
+    "payment_sent": null
+  },
+  "topup": {
+    "amount_xlm": "0.5",
+    "amount_stroops": "5000000",
+    "payment": {
+      "tx_hash": "81b8d871eb36785265e1b25cd742f56220dabff260d8e23ea12604ceeabcf875",
+      "ledger": 6348546,
+      "amount_stroops": 5000000
+    },
+    "sync": {
+      "status": 200,
+      "body": {
+        "credited": [
+          {
+            "tx_hash": "81b8d871eb36785265e1b25cd742f56220dabff260d8e23ea12604ceeabcf875",
+            "account": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+            "amount_stroops": "5000000",
+            "credit_balance_stroops": "5000000",
+            "explorer": "https://stellar.expert/explorer/testnet/tx/81b8d871eb36785265e1b25cd742f56220dabff260d8e23ea12604ceeabcf875"
+          }
+        ],
+        "count": 1
+      }
+    },
+    "credit_stroops": "5000000"
+  },
+  "credit_calls": [
+    {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "data": {
+          "resource": "Stellar testnet ledger digest",
+          "notice": "Live testnet ledger header read from Horizon when this response was served.",
+          "served_at": "2026-12-20T11:33:06Z",
+          "ledger": {
+            "sequence": 6348546,
+            "closed_at": "2026-12-20T11:33:06Z",
+            "protocol_version": 30,
+            "base_fee_in_stroops": 100,
+            "base_reserve_in_stroops": 5000000,
+            "max_tx_set_size": 200,
+            "total_coins": "100000000000.0000000",
+            "hash": "4220ab663c291686156b014ce703b891acf6f9b6e7b4294967b38839ec0c1fe8"
+          }
+        },
+        "receipt": {
+          "method": "prepaid_credit",
+          "account": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+          "charged_stroops": "100000",
+          "credit_balance_stroops": "4900000",
+          "settled_at": "2026-12-20T11:33:06Z"
+        }
+      },
+      "headers": {
+        "X-GateFlow-Credit-Balance": "4900000"
+      }
+    },
+    {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "data": {
+          "resource": "Stellar testnet ledger digest",
+          "notice": "Live testnet ledger header read from Horizon when this response was served.",
+          "served_at": "2026-12-20T11:33:07Z",
+          "ledger": {
+            "sequence": 6348546,
+            "closed_at": "2026-12-20T11:33:06Z",
+            "protocol_version": 30,
+            "base_fee_in_stroops": 100,
+            "base_reserve_in_stroops": 5000000,
+            "max_tx_set_size": 200,
+            "total_coins": "100000000000.0000000",
+            "hash": "4220ab663c291686156b014ce703b891acf6f9b6e7b4294967b38839ec0c1fe8"
+          }
+        },
+        "receipt": {
+          "method": "prepaid_credit",
+          "account": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+          "charged_stroops": "100000",
+          "credit_balance_stroops": "4800000",
+          "settled_at": "2026-12-20T11:33:07Z"
+        }
+      },
+      "headers": {
+        "X-GateFlow-Credit-Balance": "4800000"
+      }
+    }
+  ],
+  "refund": {
+    "create": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "refund": {
+          "id": 1,
+          "account": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+          "amount_stroops": "4800000",
+          "amount_xlm": "0.4800000",
+          "balance_id": "00000000ea5455d1230288f6645554368859e68660f2ef05a3ca20dc288e6b677fb167f6",
+          "create_tx_hash": "ad3e417629d73fb0fd9781a01c940d955f394035cb1659a756ca57127886cd1f",
+          "claim_tx_hash": null,
+          "status": "created",
+          "explorer": "https://stellar.expert/explorer/testnet/tx/ad3e417629d73fb0fd9781a01c940d955f394035cb1659a756ca57127886cd1f"
+        }
+      }
+    },
+    "claim": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "refund": {
+          "id": 1,
+          "account": "GCO45U5QHL5SHV52YE6CWZFLU7PUF7SLK3G2YNPNIN64TFN4SZP4ON2E",
+          "amount_stroops": "4800000",
+          "balance_id": "00000000ea5455d1230288f6645554368859e68660f2ef05a3ca20dc288e6b677fb167f6",
+          "create_tx_hash": "ad3e417629d73fb0fd9781a01c940d955f394035cb1659a756ca57127886cd1f",
+          "claim_tx_hash": "dc0b2af88a577623999261039848fcdd8b374f5a2087d97b8eb7845269ee2dea",
+          "status": "claimed",
+          "explorer": "https://stellar.expert/explorer/testnet/tx/dc0b2af88a577623999261039848fcdd8b374f5a2087d97b8eb7845269ee2dea"
+        }
+      }
+    }
+  },
+  "stats": {
+    "invoices_by_status": {
+      "paid": {
+        "count": 3,
+        "stroops": 300000
+      },
+      "pending": {
+        "count": 2,
+        "stroops": 10100000
+      }
+    },
+    "paid_calls": 3,
+    "paid_volume_stroops": 300000,
+    "credit_outstanding_stroops": 0,
+    "topups": {
+      "count": 1,
+      "volume_stroops": 5000000
+    },
+    "refunds": {
+      "count": 1,
+      "volume_stroops": 4800000
+    },
+    "as_of": 1797766397.0005648,
+    "price_call_stroops": "100000",
+    "price_express_stroops": "10000000",
+    "seller": "GDRHON7YLNWS4JWV5H4YFH7JR7HDHJYWDQ3B4RKYD4QDN7ZKY7TOU2YU"
+  },
+  "transactions": [
+    {
+      "label": "purchase_1",
+      "tx_hash": "b32204893e35e9484dec8b6ace3a31195ec2107bbf3b2554cb57916346067dfb",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b32204893e35e9484dec8b6ace3a31195ec2107bbf3b2554cb57916346067dfb"
+    },
+    {
+      "label": "purchase_2",
+      "tx_hash": "28670934d30be0e5171a774a6be254f03910ac188cad44ed4c63127a0de973d1",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/28670934d30be0e5171a774a6be254f03910ac188cad44ed4c63127a0de973d1"
+    },
+    {
+      "label": "purchase_3",
+      "tx_hash": "ee3a936cc248c3f1589c1208634e34e1801b083fb6354b637c1e04181817ade9",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ee3a936cc248c3f1589c1208634e34e1801b083fb6354b637c1e04181817ade9"
+    },
+    {
+      "label": "topup",
+      "tx_hash": "81b8d871eb36785265e1b25cd742f56220dabff260d8e23ea12604ceeabcf875",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/81b8d871eb36785265e1b25cd742f56220dabff260d8e23ea12604ceeabcf875"
+    },
+    {
+      "label": "refund_claimable_balance_create",
+      "tx_hash": "ad3e417629d73fb0fd9781a01c940d955f394035cb1659a756ca57127886cd1f",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/ad3e417629d73fb0fd9781a01c940d955f394035cb1659a756ca57127886cd1f"
+    },
+    {
+      "label": "refund_claim",
+      "tx_hash": "dc0b2af88a577623999261039848fcdd8b374f5a2087d97b8eb7845269ee2dea",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/dc0b2af88a577623999261039848fcdd8b374f5a2087d97b8eb7845269ee2dea"
+    }
+  ],
+  "finished_at": "2026-12-20T11:33:17Z"
+}

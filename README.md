@@ -38,9 +38,10 @@ python -m pytest -q                                     # 31 offline tests (fake
 
 `demo` and `serve` create throw-away **testnet** keys in `.gateflow/state.json` (git-ignored) and fund them from the testnet friendbot (10,000 XLM each). Never put mainnet keys in `.gateflow/`.
 
-### Demo video (76 s, captioned — no narration)
+### Demo video
 
-[`results/demo/gateflow-demo-2026-12-31.mp4`](results/demo/gateflow-demo-2026-12-31.mp4) — a screen recording of `python -m gateflow serve` driven in a real browser (Playwright, headless Chromium) on 2026-12-31: the six buttons of the live UI, each one hitting the gateway over HTTP and the real Stellar testnet. 1280×800 H.264, about 3.4 MB. It is the same flow as `python -m gateflow demo`, only clicked instead of scripted.
+- **YouTube (57 s, 1920×1080, captioned slides, silent):** <https://www.youtube.com/watch?v=RSAOb8L-L6k> — an eight-slide walkthrough of the same 402 → pay → retry → 200 flow, built from captures of the live UI and the real testnet transaction hashes.
+- **In-repo screen recording (76 s, captioned — no narration):** [`results/demo/gateflow-demo-2026-12-31.mp4`](results/demo/gateflow-demo-2026-12-31.mp4) — a screen recording of `python -m gateflow serve` driven in a real browser (Playwright, headless Chromium) on 2026-12-31: the six buttons of the live UI, each one hitting the gateway over HTTP and the real Stellar testnet. 1280×800 H.264, about 3.4 MB. It is the same flow as `python -m gateflow demo`, only clicked instead of scripted.
 
 ---
 
@@ -145,7 +146,7 @@ Reproduce: `python -m gateflow demo`, or click all six buttons in `python -m gat
 - **No concurrency beyond SQLite.** Fine for a demo gateway; not for production load.
 - **Credit ledger is off-chain.** Prepaid credit is the seller's IOU until refunded as a claimable balance; it is not a token.
 - **`/api/demo/*` endpoints are for the local demo** (they hold the demo buyer key); run `gateflow serve --no-demo` to remove them.
-- **The demo video is a 76-second captioned screen recording (no narration)** and stays inside this repository — it was not uploaded to YouTube/Vimeo.
+- **The in-repo demo video is a 76-second captioned screen recording (no narration)**; a 57-second silent slide-deck cut of the same demo is public on YouTube — see *Demo video* above.
 
 ## Repository layout
 

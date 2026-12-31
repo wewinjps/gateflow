@@ -37,6 +37,15 @@ PYTHONPATH=src python -m gateflow serve --port 8787 &
 python tools/make_screenshots.py --url http://127.0.0.1:8787 --out results/screenshots
 ```
 
+## Re-record the demo video (optional, needs Playwright + Chromium + ffmpeg)
+
+```bash
+PYTHONPATH=src python -m gateflow serve --port 8787 &
+python tools/record_demo_video.py --url http://127.0.0.1:8787 --out demo_raw   # writes demo_raw/raw.webm (1280x800)
+```
+
+The published cut `results/demo/gateflow-demo-2026-12-31.mp4` is that recording with a title card and a summary end card.
+
 ## Rules of the road
 
 - Testnet only. Never put a mainnet secret in `.gateflow/`.

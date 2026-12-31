@@ -25,10 +25,6 @@ Zero API keys, zero paid services, zero accounts: testnet Horizon + friendbot + 
 
 Requirements: Python 3.10+ and internet access to the Stellar testnet. No other accounts.
 
-### Demo video (76 s, captioned — no narration)
-
-[`results/demo/gateflow-demo-2026-12-31.mp4`](results/demo/gateflow-demo-2026-12-31.mp4) — a screen recording of `python -m gateflow serve` driven in a real browser (Playwright, headless Chromium) on 2026-12-31: the six buttons of the live UI, each one hitting the gateway over HTTP and the real Stellar testnet. 1280×800 H.264, about 3.4 MB. It is the same flow as `python -m gateflow demo`, only clicked instead of scripted.
-
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt          # only stellar-sdk
@@ -41,6 +37,10 @@ python -m pytest -q                                     # 31 offline tests (fake
 ```
 
 `demo` and `serve` create throw-away **testnet** keys in `.gateflow/state.json` (git-ignored) and fund them from the testnet friendbot (10,000 XLM each). Never put mainnet keys in `.gateflow/`.
+
+### Demo video (76 s, captioned — no narration)
+
+[`results/demo/gateflow-demo-2026-12-31.mp4`](results/demo/gateflow-demo-2026-12-31.mp4) — a screen recording of `python -m gateflow serve` driven in a real browser (Playwright, headless Chromium) on 2026-12-31: the six buttons of the live UI, each one hitting the gateway over HTTP and the real Stellar testnet. 1280×800 H.264, about 3.4 MB. It is the same flow as `python -m gateflow demo`, only clicked instead of scripted.
 
 ---
 
